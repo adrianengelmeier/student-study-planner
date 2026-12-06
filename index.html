@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p>
+      <h1>Student Study Planner</h1>
+      <p class="subtitle">Keep your classes, assignments, and goals in one place.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome-row" aria-label="Planner overview">
+      <div>
+        <h2>Your assignments</h2>
+        <p class="muted">Add your work and track what you've finished.</p>
+      </div>
+      <div class="progress-card">
+        <span id="progress-count">0 of 0 completed</span>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add an assignment</h2>
+      <form id="assignment-form">
+        <div class="form-grid">
+          <label>
+            Assignment name
+            <input id="assignment-name" type="text" placeholder="e.g. Read chapter 4" required maxlength="80">
+          </label>
+          <label>
+            Class
+            <select id="assignment-class" required>
+              <option value="">Choose a class</option>
+              <option>Computer Science</option>
+              <option>Business</option>
+              <option>Writing</option>
+              <option>Math</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input id="assignment-date" type="date" required>
+          </label>
+          <label>
+            Priority
+            <select id="assignment-priority">
+              <option>Normal</option>
+              <option>High</option>
+              <option>Low</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-button" type="submit">+ Add assignment</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="assignment-section">
+      <div class="list-heading">
+        <div>
+          <h2>Your study list</h2>
+          <p class="muted">Check off each task when it's done.</p>
+        </div>
+        <label class="filter-label">
+          Show
+          <select id="assignment-filter" aria-label="Filter assignments">
+            <option value="all">All assignments</option>
+            <option value="active">To do</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <div id="assignment-list" class="assignment-list" aria-live="polite">
+        <div class="empty-state">
+          <span class="empty-icon">✏️</span>
+          <h3>Your list is ready</h3>
+          <p>Add your first assignment above to get started.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Small steps add up. Keep going!</p>
+  </footer>
+</body>
+</html>
